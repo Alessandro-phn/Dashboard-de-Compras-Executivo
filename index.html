@@ -1,0 +1,324 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font-sans)}
+.db{padding:1.25rem 0}
+.hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.25rem;padding-bottom:1rem;border-bottom:0.5px solid var(--color-border-tertiary)}
+.hdr-left h1{font-size:18px;font-weight:500;color:var(--color-text-primary)}
+.hdr-left p{font-size:13px;color:var(--color-text-secondary);margin-top:2px}
+.badge{font-size:11px;padding:3px 10px;border-radius:var(--border-radius-md);background:#E1F5EE;color:#0F6E56;font-weight:500}
+.filters{display:flex;gap:8px;margin-bottom:1.25rem;flex-wrap:wrap;align-items:center}
+.filters label{font-size:12px;color:var(--color-text-secondary)}
+.filters select{font-size:12px;padding:4px 10px;border-radius:var(--border-radius-md);border:0.5px solid var(--color-border-tertiary);background:var(--color-background-primary);color:var(--color-text-primary)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:1.25rem}
+.card{padding:14px 16px;border-radius:var(--border-radius-lg);position:relative;overflow:hidden}
+.card-blue{background:#E6F1FB}
+.card-teal{background:#E1F5EE}
+.card-amber{background:#FAEEDA}
+.card-purple{background:#EEEDFE}
+.card-coral{background:#FAECE7}
+.card .icon{font-size:20px;margin-bottom:6px;opacity:.7}
+.card .lbl{font-size:11px;font-weight:500;letter-spacing:.3px;text-transform:uppercase;margin-bottom:4px}
+.card-blue .lbl{color:#185FA5}
+.card-teal .lbl{color:#0F6E56}
+.card-amber .lbl{color:#854F0B}
+.card-purple .lbl{color:#534AB7}
+.card-coral .lbl{color:#993C1D}
+.card .val{font-size:22px;font-weight:500}
+.card-blue .val{color:#0C447C}
+.card-teal .val{color:#085041}
+.card-amber .val{color:#633806}
+.card-purple .val{color:#3C3489}
+.card-coral .val{color:#712B13}
+.card .sub{font-size:11px;margin-top:3px}
+.card-blue .sub{color:#185FA5}
+.card-teal .sub{color:#0F6E56}
+.card-amber .sub{color:#854F0B}
+.card-purple .sub{color:#534AB7}
+.card-coral .sub{color:#712B13}
+.row2{display:grid;grid-template-columns:1.6fr 1fr;gap:12px;margin-bottom:12px}
+.row3{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+.panel{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:16px}
+.panel h2{font-size:13px;font-weight:500;color:var(--color-text-secondary);text-transform:uppercase;letter-spacing:.4px;margin-bottom:14px}
+.bar-row{display:flex;align-items:center;gap:8px;margin-bottom:7px}
+.bar-lbl{font-size:11px;color:var(--color-text-secondary);width:90px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex-shrink:0}
+.bar-track{flex:1;height:7px;background:var(--color-background-secondary);border-radius:4px;overflow:hidden}
+.bar-fill{height:100%;border-radius:4px}
+.bar-val{font-size:11px;color:var(--color-text-primary);font-weight:500;width:56px;text-align:right;flex-shrink:0}
+.abc-row{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.abc-badge{width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:500;flex-shrink:0}
+.abc-a{background:#E1F5EE;color:#085041}
+.abc-b{background:#FAEEDA;color:#633806}
+.abc-c{background:#FCEBEB;color:#791F1F}
+.abc-lbl{font-size:12px;color:var(--color-text-primary);flex:1}
+.abc-pct{font-size:11px;color:var(--color-text-secondary)}
+.abc-val{font-size:11px;font-weight:500;color:var(--color-text-primary);width:64px;text-align:right}
+.saving-row{display:flex;align-items:center;justify-content:space-between;padding:7px 0;border-bottom:0.5px solid var(--color-border-tertiary)}
+.saving-row:last-child{border-bottom:none}
+.saving-name{font-size:12px;color:var(--color-text-primary)}
+.saving-pct{font-size:11px;color:#0F6E56;font-weight:500}
+.saving-val{font-size:12px;font-weight:500;color:#085041}
+.legend-row{display:flex;gap:16px;margin-top:8px;flex-wrap:wrap}
+.legend-item{display:flex;align-items:center;gap:5px;font-size:11px;color:var(--color-text-secondary)}
+.legend-dot{width:9px;height:9px;border-radius:2px}
+.row4{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-bottom:12px}
+.entrega-ring{display:flex;flex-direction:column;align-items:center;justify-content:center;height:120px}
+.ring-val{font-size:26px;font-weight:500;color:#085041}
+.ring-lbl{font-size:11px;color:var(--color-text-secondary);margin-top:2px}
+</style>
+
+<h2 class="sr-only">Dashboard executivo de compras — KPIs, evolução mensal, top fornecedores, saving e curva ABC</h2>
+
+<div class="db">
+  <div class="hdr">
+    <div class="hdr-left">
+      <h1><i class="ti ti-shopping-cart" aria-hidden="true" style="font-size:18px;margin-right:6px;vertical-align:-2px"></i>Dashboard de Compras</h1>
+      <p>Painel executivo · Comprador Pleno / Sênior · 2026</p>
+    </div>
+    <span class="badge">▲ Ao vivo</span>
+  </div>
+
+  <div class="filters">
+    <label>Período:</label>
+    <select id="sel-periodo" onchange="filtrar()">
+      <option value="todos">Todos os meses</option>
+      <option value="1">Janeiro</option>
+      <option value="2">Fevereiro</option>
+      <option value="3">Março</option>
+      <option value="4">Abril</option>
+    </select>
+    <label style="margin-left:8px">Categoria:</label>
+    <select id="sel-cat" onchange="filtrar()">
+      <option value="todas">Todas</option>
+      <option value="TI">TI</option>
+      <option value="MRO">MRO</option>
+      <option value="Logística">Logística</option>
+      <option value="Serviços">Serviços</option>
+      <option value="Matéria Prima">Matéria Prima</option>
+    </select>
+  </div>
+
+  <div class="cards" id="cards-kpi"></div>
+
+  <div class="row2">
+    <div class="panel">
+      <h2><i class="ti ti-chart-line" aria-hidden="true" style="font-size:14px;margin-right:4px;vertical-align:-1px"></i>Evolução mensal de compras e saving</h2>
+      <div style="position:relative;width:100%;height:200px"><canvas id="chartMensal" role="img" aria-label="Gráfico de evolução mensal de compras e saving por mês"></canvas></div>
+      <div class="legend-row">
+        <span class="legend-item"><span class="legend-dot" style="background:#378ADD"></span>Valor comprado</span>
+        <span class="legend-item"><span class="legend-dot" style="background:#1D9E75"></span>Saving R$</span>
+      </div>
+    </div>
+    <div class="panel">
+      <h2><i class="ti ti-podium" aria-hidden="true" style="font-size:14px;margin-right:4px;vertical-align:-1px"></i>Top fornecedores por volume</h2>
+      <div id="top-forn"></div>
+    </div>
+  </div>
+
+  <div class="row3">
+    <div class="panel">
+      <h2><i class="ti ti-user-dollar" aria-hidden="true" style="font-size:14px;margin-right:4px;vertical-align:-1px"></i>Saving por categoria</h2>
+      <div style="position:relative;width:100%;height:180px"><canvas id="chartCat" role="img" aria-label="Gráfico de saving por categoria"></canvas></div>
+    </div>
+    <div class="panel">
+      <h2><i class="ti ti-chart-donut" aria-hidden="true" style="font-size:14px;margin-right:4px;vertical-align:-1px"></i>Curva ABC automática</h2>
+      <div id="abc-list"></div>
+      <div style="margin-top:10px">
+        <div style="position:relative;width:100%;height:6px;background:var(--color-background-secondary);border-radius:4px;overflow:hidden">
+          <div id="abc-bar-a" style="position:absolute;left:0;top:0;height:100%;background:#1D9E75;transition:width .4s"></div>
+          <div id="abc-bar-b" style="position:absolute;top:0;height:100%;background:#EF9F27;transition:.4s"></div>
+        </div>
+        <div style="display:flex;gap:16px;margin-top:6px">
+          <span style="font-size:11px;color:#085041">▇ A — alta prioridade</span>
+          <span style="font-size:11px;color:#633806">▇ B — média</span>
+          <span style="font-size:11px;color:#791F1F">▇ C — baixa</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row3">
+    <div class="panel">
+      <h2><i class="ti ti-user-check" aria-hidden="true" style="font-size:14px;margin-right:4px;vertical-align:-1px"></i>Saving por comprador</h2>
+      <div id="saving-comprador"></div>
+    </div>
+    <div class="panel">
+      <h2><i class="ti ti-truck-delivery" aria-hidden="true" style="font-size:14px;margin-right:4px;vertical-align:-1px"></i>Entregas no prazo</h2>
+      <div class="entrega-ring" id="entrega-ring">
+        <div class="ring-val" id="entrega-val">—</div>
+        <div class="ring-lbl">das entregas no prazo</div>
+      </div>
+      <div style="position:relative;width:100%;height:7px;background:var(--color-background-secondary);border-radius:4px;overflow:hidden;margin-top:4px">
+        <div id="entrega-bar" style="height:100%;background:#1D9E75;border-radius:4px;transition:width .5s"></div>
+      </div>
+      <div style="font-size:11px;color:var(--color-text-secondary);margin-top:6px" id="entrega-detalhe"></div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+const dados = [
+  {data:'2026-01-10',mes:1,fornecedor:'Fornecedor B',categoria:'MRO',comprador:'Ana',ref:1200,neg:1000,qtd:5,total:5000,prazo:'Sim'},
+  {data:'2026-01-15',mes:1,fornecedor:'Fornecedor C',categoria:'Logística',comprador:'Carlos',ref:500,neg:450,qtd:10,total:4500,prazo:'Sim'},
+  {data:'2026-02-03',mes:2,fornecedor:'Fornecedor D',categoria:'Serviços',comprador:'Ana',ref:800,neg:700,qtd:8,total:5600,prazo:'Não'},
+  {data:'2026-02-20',mes:2,fornecedor:'Fornecedor B',categoria:'MRO',comprador:'Carlos',ref:1500,neg:1300,qtd:4,total:5200,prazo:'Sim'},
+  {data:'2026-03-12',mes:3,fornecedor:'Fornecedor E',categoria:'Matéria Prima',comprador:'Beatriz',ref:2000,neg:1700,qtd:3,total:5100,prazo:'Sim'},
+  {data:'2026-03-25',mes:3,fornecedor:'Fornecedor A',categoria:'TI',comprador:'Ana',ref:600,neg:500,qtd:12,total:6000,prazo:'Não'},
+  {data:'2026-04-05',mes:4,fornecedor:'Fornecedor F',categoria:'TI',comprador:'Beatriz',ref:3000,neg:2500,qtd:2,total:5000,prazo:'Sim'},
+  {data:'2026-04-18',mes:4,fornecedor:'Fornecedor C',categoria:'Logística',comprador:'Carlos',ref:900,neg:800,qtd:7,total:5600,prazo:'Sim'},
+];
+
+const meses = ['','Jan','Fev','Mar','Abr'];
+let chartMensal=null,chartCat=null;
+
+function saving(d){return(d.ref-d.neg)*d.qtd;}
+function fmt(v){return'R$\u00A0'+Math.round(v).toLocaleString('pt-BR');}
+function pct(a,b){return b===0?'0%':(a/b*100).toFixed(1)+'%';}
+
+function filtrar(){
+  const p=document.getElementById('sel-periodo').value;
+  const c=document.getElementById('sel-cat').value;
+  let f=dados;
+  if(p!=='todos')f=f.filter(d=>d.mes===+p);
+  if(c!=='todas')f=f.filter(d=>d.categoria===c);
+  render(f);
+}
+
+function render(f){
+  const totalVal=f.reduce((s,d)=>s+d.total,0);
+  const totalSav=f.reduce((s,d)=>s+saving(d),0);
+  const savPct=totalVal>0?totalSav/totalVal*100:0;
+  const fornSet=new Set(f.map(d=>d.fornecedor));
+  const prazoSim=f.filter(d=>d.prazo==='Sim').length;
+  const prazoPct=f.length>0?prazoSim/f.length*100:0;
+
+  document.getElementById('cards-kpi').innerHTML=`
+    <div class="card card-blue">
+      <div class="icon"><i class="ti ti-currency-dollar" aria-hidden="true"></i></div>
+      <div class="lbl">Volume comprado</div>
+      <div class="val">${fmt(totalVal)}</div>
+      <div class="sub">${f.length} pedidos</div>
+    </div>
+    <div class="card card-teal">
+      <div class="icon"><i class="ti ti-piggy-bank" aria-hidden="true"></i></div>
+      <div class="lbl">Saving total</div>
+      <div class="val">${fmt(totalSav)}</div>
+      <div class="sub">${savPct.toFixed(1)}% do volume</div>
+    </div>
+    <div class="card card-amber">
+      <div class="icon"><i class="ti ti-percentage" aria-hidden="true"></i></div>
+      <div class="lbl">Saving %</div>
+      <div class="val">${savPct.toFixed(1)}%</div>
+      <div class="sub">meta &gt; 10%</div>
+    </div>
+    <div class="card card-purple">
+      <div class="icon"><i class="ti ti-building-factory" aria-hidden="true"></i></div>
+      <div class="lbl">Fornecedores</div>
+      <div class="val">${fornSet.size}</div>
+      <div class="sub">ativos no período</div>
+    </div>
+    <div class="card card-coral">
+      <div class="icon"><i class="ti ti-clock-check" aria-hidden="true"></i></div>
+      <div class="lbl">On-time delivery</div>
+      <div class="val">${prazoPct.toFixed(0)}%</div>
+      <div class="sub">${prazoSim} de ${f.length}</div>
+    </div>
+  `;
+
+  renderMensal(f);
+  renderTopForn(f);
+  renderCat(f);
+  renderABC(f);
+  renderCompradores(f);
+  renderEntrega(prazoSim,f.length,prazoPct);
+}
+
+function renderMensal(f){
+  const mes={1:{v:0,s:0},2:{v:0,s:0},3:{v:0,s:0},4:{v:0,s:0}};
+  f.forEach(d=>{mes[d.mes].v+=d.total;mes[d.mes].s+=saving(d);});
+  const labels=meses.slice(1);
+  const vals=[1,2,3,4].map(m=>mes[m].v);
+  const savs=[1,2,3,4].map(m=>mes[m].s);
+  if(chartMensal)chartMensal.destroy();
+  chartMensal=new Chart(document.getElementById('chartMensal'),{
+    type:'bar',
+    data:{labels,datasets:[
+      {label:'Comprado',data:vals,backgroundColor:'#378ADD',borderRadius:4,order:2},
+      {label:'Saving',data:savs,type:'line',borderColor:'#1D9E75',backgroundColor:'rgba(29,158,117,.12)',tension:.4,pointRadius:4,pointBackgroundColor:'#1D9E75',fill:true,order:1}
+    ]},
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>ctx.dataset.label+': '+fmt(ctx.raw)}}},scales:{x:{grid:{display:false},ticks:{autoSkip:false}},y:{ticks:{callback:v=>'R$'+(v/1000).toFixed(0)+'k'},grid:{color:'rgba(0,0,0,.05)'}}}}
+  });
+}
+
+function renderTopForn(f){
+  const map={};
+  f.forEach(d=>{map[d.fornecedor]=(map[d.fornecedor]||0)+d.total;});
+  const sorted=Object.entries(map).sort((a,b)=>b[1]-a[1]).slice(0,10);
+  const max=sorted[0]?sorted[0][1]:1;
+  const colors=['#378ADD','#1D9E75','#EF9F27','#7F77DD','#D85A30','#639922','#E24B4A','#185FA5','#0F6E56','#BA7517'];
+  document.getElementById('top-forn').innerHTML=sorted.map(([n,v],i)=>`
+    <div class="bar-row">
+      <div class="bar-lbl" title="${n}">${n}</div>
+      <div class="bar-track"><div class="bar-fill" style="width:${(v/max*100).toFixed(1)}%;background:${colors[i%colors.length]}"></div></div>
+      <div class="bar-val">${fmt(v)}</div>
+    </div>`).join('');
+}
+
+function renderCat(f){
+  const map={};
+  f.forEach(d=>{map[d.categoria]=(map[d.categoria]||0)+saving(d);});
+  const labels=Object.keys(map);
+  const vals=Object.values(map);
+  const bgColors=['#378ADD','#1D9E75','#EF9F27','#7F77DD','#D85A30'];
+  if(chartCat)chartCat.destroy();
+  chartCat=new Chart(document.getElementById('chartCat'),{
+    type:'bar',
+    data:{labels,datasets:[{label:'Saving',data:vals,backgroundColor:bgColors,borderRadius:4}]},
+    options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>fmt(ctx.raw)}}},scales:{x:{ticks:{callback:v=>'R$'+(v/1000).toFixed(0)+'k'},grid:{color:'rgba(0,0,0,.05)'}},y:{grid:{display:false}}}}
+  });
+}
+
+function renderABC(f){
+  const map={};
+  f.forEach(d=>{map[d.categoria]=(map[d.categoria]||0)+d.total;});
+  const sorted=Object.entries(map).sort((a,b)=>b[1]-a[1]);
+  const total=sorted.reduce((s,[,v])=>s+v,0);
+  let acum=0;
+  const itens=sorted.map(([n,v])=>{acum+=v;const p=acum/total*100;const cls=p<=70?'a':p<=90?'b':'c';return{n,v,p:v/total*100,cls};});
+  const pA=itens.filter(i=>i.cls==='a').reduce((s,i)=>s+i.p,0);
+  const pB=itens.filter(i=>i.cls==='b').reduce((s,i)=>s+i.p,0);
+  document.getElementById('abc-list').innerHTML=itens.map(i=>`
+    <div class="abc-row">
+      <div class="abc-badge abc-${i.cls}">${i.cls.toUpperCase()}</div>
+      <div class="abc-lbl">${i.n}</div>
+      <div class="abc-pct">${i.p.toFixed(1)}%</div>
+      <div class="abc-val">${fmt(i.v)}</div>
+    </div>`).join('');
+  document.getElementById('abc-bar-a').style.width=pA.toFixed(1)+'%';
+  const barB=document.getElementById('abc-bar-b');
+  barB.style.left=pA.toFixed(1)+'%';
+  barB.style.width=pB.toFixed(1)+'%';
+}
+
+function renderCompradores(f){
+  const map={};
+  f.forEach(d=>{if(!map[d.comprador])map[d.comprador]={v:0,s:0};map[d.comprador].v+=d.total;map[d.comprador].s+=saving(d);});
+  const sorted=Object.entries(map).sort((a,b)=>b[1].s-a[1].s);
+  document.getElementById('saving-comprador').innerHTML=sorted.map(([n,{v,s}])=>`
+    <div class="saving-row">
+      <div class="saving-name">${n}</div>
+      <div class="saving-pct">${(s/v*100).toFixed(1)}%</div>
+      <div class="saving-val">${fmt(s)}</div>
+    </div>`).join('');
+}
+
+function renderEntrega(sim,total,pct){
+  document.getElementById('entrega-val').textContent=pct.toFixed(0)+'%';
+  document.getElementById('entrega-bar').style.width=pct.toFixed(0)+'%';
+  const nao=total-sim;
+  document.getElementById('entrega-detalhe').textContent=`${sim} no prazo · ${nao} com atraso · ${total} total`;
+}
+
+render(dados);
+</script>
